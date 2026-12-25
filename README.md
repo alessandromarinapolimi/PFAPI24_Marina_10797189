@@ -1,10 +1,10 @@
-# PFAPI24_Marina_10797189 - Industrial Bakery Simulator
+# PFAPI24_Marina_10797189: industrial bakery simulator
 
 ![language](https://img.shields.io/badge/language-C-A8B9CC?style=flat-square&logo=c&logoColor=white)
 ![Politecnico di Milano](https://img.shields.io/badge/Politecnico%20di%20Milano-Algoritmi%20e%20Strutture%20Dati-lightgrey?style=flat-square)
 
 Discrete-time simulator of the inventory and order management of an industrial bakery, written in C
-and optimized to run within strict time and memory limits.
+to run within the time and memory limits of the course.
 
 ![Compilation outcome](./compilation_outcome.JPG)
 
@@ -44,6 +44,38 @@ step per command. It keeps track of the ingredients in stock with their expiry d
 of the bakery, and of the pending customer orders, and it writes the outcome of every command to
 standard output.
 
-The whole grade of the course depends on staying inside the limits of the table above, so the
-implementation avoids dynamic overhead where possible and relies on data structures chosen for the
-access patterns of the command stream rather than on generic containers.
+The whole grade of the course depends on staying inside the limits of the table above. Recipes and
+ingredients are kept in binary search trees, the batches of each ingredient in an array sorted by
+expiry date, and the orders in linked lists.
+
+## How to run
+
+There are two versions of the program, each in a single file:
+
+- `Open.c` is the graded version. It is tuned to the official test suite, with names of up to 19
+  characters and input buffers cut to the size those tests need, so it does not run every sample in
+  `test/`.
+- `General.c` is the same simulator without that tuning. It accepts names and lines of any length and
+  passes all the samples in `test/`.
+
+Both need only the C standard library and `getchar_unlocked`, which is POSIX: on Windows, compile them
+under WSL.
+
+```shell
+gcc -O2 General.c -o bakery
+./bakery < test/example.txt
+```
+
+The output can be compared with `test/example.output.txt`.
+
+## Repository layout
+
+| Path                      | Content                                      |
+| ------------------------- | -------------------------------------------- |
+| `Open.c`                  | Graded version, tuned to the official tests  |
+| `General.c`               | Same simulator without the tuning            |
+| `test/`                   | Sample inputs, each with its expected output |
+| `tries/`                  | Notes on buffer sizes and execution times    |
+| `PFAPI_23-24_EN.pdf`      | Assignment, in English                       |
+| `PFAPI_23-24.pdf`         | Assignment, in Italian                       |
+| `compilation_outcome.JPG` | Result on the official test suite            |

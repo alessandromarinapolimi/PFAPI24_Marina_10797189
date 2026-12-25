@@ -1,0 +1,2 @@
+# The simulator reads LF line endings, also in a Windows clone used from WSL
+test/*.txt text eol=lf
